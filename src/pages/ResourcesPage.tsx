@@ -114,23 +114,61 @@ export default function ResourcesPage() {
             {assets.map((a) => {
               const Icon = a.icon;
               return (
-                <a
+                <div
                   key={a.label}
-                  href={a.href}
-                  download
-                  className="bg-white border border-neutral-200 rounded-xl p-5 flex flex-col gap-3 hover:border-brand-violet hover:shadow-md transition-all group"
+                  className="bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col hover:border-brand-violet hover:shadow-md transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-brand-violet/10 flex items-center justify-center text-brand-violet">
-                    <Icon className="w-5 h-5" />
+                  {/* Preview */}
+                  <a
+                    href={a.preview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block bg-neutral-100 aspect-[4/3] relative overflow-hidden"
+                  >
+                    {a.kind === 'image' ? (
+                      <img
+                        src={a.preview}
+                        alt={`${a.label} preview`}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          img.style.display = 'none';
+                          img.parentElement?.classList.add('preview-fallback');
+                        }}
+                      />
+                    ) : (
+                      <object
+                        data={`${a.preview}#toolbar=0&navpanes=0&view=FitH`}
+                        type="application/pdf"
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                        aria-label={`${a.label} preview`}
+                      >
+                        <div className="absolute inset-0 flex items-center justify-center text-brand-violet">
+                          <Icon className="w-10 h-10" />
+                        </div>
+                      </object>
+                    )}
+                    <div className="absolute inset-0 hidden items-center justify-center text-brand-violet [.preview-fallback_&]:flex">
+                      <Icon className="w-10 h-10" />
+                    </div>
+                  </a>
+
+                  {/* Meta */}
+                  <div className="p-4 flex flex-col gap-2 flex-1">
+                    <div>
+                      <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
+                      <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
+                    </div>
+                    <a
+                      href={a.href}
+                      download
+                      className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto hover:gap-2 transition-all"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Download
+                    </a>
                   </div>
-                  <div>
-                    <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
-                    <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
-                  </div>
-                  <span className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto group-hover:gap-2 transition-all">
-                    <Download className="w-3.5 h-3.5" /> Download
-                  </span>
-                </a>
+                </div>
               );
             })}
           </div>
