@@ -174,13 +174,13 @@ export default function ResourcesPage() {
                       <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
                       <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
                     </div>
-                    <a
-                      href={a.href}
-                      download
-                      className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto hover:gap-2 transition-all"
+                    <button
+                      type="button"
+                      onClick={() => forceDownload(a.href)}
+                      className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto hover:gap-2 transition-all bg-transparent border-0 p-0 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" /> Download
-                    </a>
+                    </button>
                   </div>
                 </div>
               );
