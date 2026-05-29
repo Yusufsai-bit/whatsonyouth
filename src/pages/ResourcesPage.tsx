@@ -3,6 +3,25 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Download, FileImage, Image as ImageIcon } from 'lucide-react';
 
+async function forceDownload(url: string, filename?: string) {
+  try {
+    const res = await fetch(url, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename || url.split('/').pop() || 'download';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  } catch {
+    // Fallback: open in new tab
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
 const packs = [
   {
     audience: 'For orgs, councils, schools & community groups',
