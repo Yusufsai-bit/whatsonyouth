@@ -43,6 +43,7 @@ const AdminReports = lazy(() => import('./pages/admin/AdminReports'));
 const RegionalPage = lazy(() => import('./pages/RegionalPage'));
 const SeoLandingPage = lazy(() => import('./pages/SeoLandingPage'));
 const OrgProfilePage = lazy(() => import('./pages/OrgProfilePage'));
+const ResourcesPage = lazy(() => import('./pages/ResourcesPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
