@@ -124,6 +124,7 @@ const App = () => (
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/search" element={<SearchPage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/saved" element={<SavedListingsPage />} />
             <Route path="/admin" element={<AdminGuard><AdminDashboard /></AdminGuard>} />
             <Route path="/admin/listings" element={<AdminGuard><AdminListings /></AdminGuard>} />
