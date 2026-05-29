@@ -85,7 +85,7 @@ export default function ResourcesPage() {
       <section className="bg-white px-6 py-12 md:px-16 md:py-16">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-heading font-bold text-2xl md:text-3xl text-brand-dark mb-8">Stakeholder packs</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
             {packs.map((p) => (
               <div key={p.title} className="border border-neutral-200 rounded-2xl p-6 md:p-8 flex flex-col hover:border-brand-violet hover:shadow-lg transition-all">
                 <p className="font-body text-xs uppercase tracking-[0.1em] text-brand-violet font-medium mb-3">{p.audience}</p>
@@ -94,7 +94,7 @@ export default function ResourcesPage() {
                 <a
                   href={p.href}
                   download
-                  className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors"
+                  className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors w-fit"
                 >
                   <Download className="w-4 h-4" />
                   {p.cta}
