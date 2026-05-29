@@ -1,16 +1,9 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { Download, FileText, Image as ImageIcon, FileImage } from 'lucide-react';
+import { Download, FileImage, Image as ImageIcon } from 'lucide-react';
 
 const packs = [
-  {
-    audience: 'For young people',
-    title: 'Stakeholder Pack — Young People',
-    body: 'Everything you need to share What\'s On Youth with your friends, classmates, and networks. Includes an overview, key links, and how to get the most out of the platform.',
-    href: '/resources/stakeholder-pack-young-people.pdf',
-    cta: 'Download pack (PDF)',
-  },
   {
     audience: 'For orgs, councils, schools & community groups',
     title: 'Stakeholder Pack — Organisations',
@@ -20,29 +13,46 @@ const packs = [
   },
 ];
 
-const assets = [
+type Asset = {
+  label: string;
+  type: string;
+  href: string;
+  preview: string;
+  kind: 'image' | 'pdf';
+  icon: typeof ImageIcon;
+};
+
+const assets: Asset[] = [
   {
     label: 'Social media tile (square)',
     type: 'PNG · 1080×1080',
     href: '/resources/assets/social-square.png',
+    preview: '/resources/assets/social-square.png',
+    kind: 'image',
     icon: ImageIcon,
   },
   {
     label: 'Social media story',
     type: 'PNG · 1080×1920',
     href: '/resources/assets/social-story.png',
+    preview: '/resources/assets/social-story.png',
+    kind: 'image',
     icon: ImageIcon,
   },
   {
     label: 'Poster — A4',
     type: 'PDF · A4',
     href: '/resources/assets/poster-a4.pdf',
+    preview: '/resources/assets/poster-a4.pdf',
+    kind: 'pdf',
     icon: FileImage,
   },
   {
     label: 'Poster — A3',
     type: 'PDF · A3',
     href: '/resources/assets/poster-a3.pdf',
+    preview: '/resources/assets/poster-a3.pdf',
+    kind: 'pdf',
     icon: FileImage,
   },
 ];
@@ -75,7 +85,7 @@ export default function ResourcesPage() {
       <section className="bg-white px-6 py-12 md:px-16 md:py-16">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-heading font-bold text-2xl md:text-3xl text-brand-dark mb-8">Stakeholder packs</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl">
             {packs.map((p) => (
               <div key={p.title} className="border border-neutral-200 rounded-2xl p-6 md:p-8 flex flex-col hover:border-brand-violet hover:shadow-lg transition-all">
                 <p className="font-body text-xs uppercase tracking-[0.1em] text-brand-violet font-medium mb-3">{p.audience}</p>
@@ -84,7 +94,7 @@ export default function ResourcesPage() {
                 <a
                   href={p.href}
                   download
-                  className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors"
+                  className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors w-fit"
                 >
                   <Download className="w-4 h-4" />
                   {p.cta}
@@ -104,23 +114,61 @@ export default function ResourcesPage() {
             {assets.map((a) => {
               const Icon = a.icon;
               return (
-                <a
+                <div
                   key={a.label}
-                  href={a.href}
-                  download
-                  className="bg-white border border-neutral-200 rounded-xl p-5 flex flex-col gap-3 hover:border-brand-violet hover:shadow-md transition-all group"
+                  className="bg-white border border-neutral-200 rounded-xl overflow-hidden flex flex-col hover:border-brand-violet hover:shadow-md transition-all group"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-brand-violet/10 flex items-center justify-center text-brand-violet">
-                    <Icon className="w-5 h-5" />
+                  {/* Preview */}
+                  <a
+                    href={a.preview}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block bg-neutral-100 aspect-[4/3] relative overflow-hidden"
+                  >
+                    {a.kind === 'image' ? (
+                      <img
+                        src={a.preview}
+                        alt={`${a.label} preview`}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          img.style.display = 'none';
+                          img.parentElement?.classList.add('preview-fallback');
+                        }}
+                      />
+                    ) : (
+                      <object
+                        data={`${a.preview}#toolbar=0&navpanes=0&view=FitH`}
+                        type="application/pdf"
+                        className="absolute inset-0 w-full h-full pointer-events-none"
+                        aria-label={`${a.label} preview`}
+                      >
+                        <div className="absolute inset-0 flex items-center justify-center text-brand-violet">
+                          <Icon className="w-10 h-10" />
+                        </div>
+                      </object>
+                    )}
+                    <div className="absolute inset-0 hidden items-center justify-center text-brand-violet [.preview-fallback_&]:flex">
+                      <Icon className="w-10 h-10" />
+                    </div>
+                  </a>
+
+                  {/* Meta */}
+                  <div className="p-4 flex flex-col gap-2 flex-1">
+                    <div>
+                      <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
+                      <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
+                    </div>
+                    <a
+                      href={a.href}
+                      download
+                      className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto hover:gap-2 transition-all"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Download
+                    </a>
                   </div>
-                  <div>
-                    <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
-                    <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
-                  </div>
-                  <span className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto group-hover:gap-2 transition-all">
-                    <Download className="w-3.5 h-3.5" /> Download
-                  </span>
-                </a>
+                </div>
               );
             })}
           </div>
