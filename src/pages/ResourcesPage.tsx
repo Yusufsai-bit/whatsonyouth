@@ -18,7 +18,8 @@ type Asset = {
   type: string;
   href: string;
   preview: string;
-  kind: 'image' | 'pdf';
+  fit: 'cover' | 'contain';
+  bg: string;
   icon: typeof ImageIcon;
 };
 
@@ -28,7 +29,8 @@ const assets: Asset[] = [
     type: 'PNG · 1080×1080',
     href: '/resources/assets/social-media-tile-light.png',
     preview: '/resources/assets/social-media-tile-light.png',
-    kind: 'image',
+    fit: 'cover',
+    bg: 'bg-neutral-100',
     icon: ImageIcon,
   },
   {
@@ -36,23 +38,26 @@ const assets: Asset[] = [
     type: 'PNG · 1080×1080',
     href: '/resources/assets/social-media-tile-dark.png',
     preview: '/resources/assets/social-media-tile-dark.png',
-    kind: 'image',
+    fit: 'cover',
+    bg: 'bg-brand-dark',
     icon: ImageIcon,
   },
   {
     label: 'Poster — Light',
     type: 'PDF · A4',
     href: '/resources/assets/poster-light.pdf',
-    preview: '/resources/assets/poster-light.pdf',
-    kind: 'pdf',
+    preview: '/resources/assets/poster-light-preview.jpg',
+    fit: 'contain',
+    bg: 'bg-neutral-100',
     icon: FileImage,
   },
   {
     label: 'Poster — Dark',
     type: 'PDF · A4',
     href: '/resources/assets/poster-dark.pdf',
-    preview: '/resources/assets/poster-dark.pdf',
-    kind: 'pdf',
+    preview: '/resources/assets/poster-dark-preview.jpg',
+    fit: 'contain',
+    bg: 'bg-brand-dark',
     icon: FileImage,
   },
 ];
