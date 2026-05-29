@@ -1,16 +1,9 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
-import { Download, FileText, Image as ImageIcon, FileImage } from 'lucide-react';
+import { Download, FileImage, Image as ImageIcon } from 'lucide-react';
 
 const packs = [
-  {
-    audience: 'For young people',
-    title: 'Stakeholder Pack — Young People',
-    body: 'Everything you need to share What\'s On Youth with your friends, classmates, and networks. Includes an overview, key links, and how to get the most out of the platform.',
-    href: '/resources/stakeholder-pack-young-people.pdf',
-    cta: 'Download pack (PDF)',
-  },
   {
     audience: 'For orgs, councils, schools & community groups',
     title: 'Stakeholder Pack — Organisations',
@@ -20,29 +13,46 @@ const packs = [
   },
 ];
 
-const assets = [
+type Asset = {
+  label: string;
+  type: string;
+  href: string;
+  preview: string;
+  kind: 'image' | 'pdf';
+  icon: typeof ImageIcon;
+};
+
+const assets: Asset[] = [
   {
     label: 'Social media tile (square)',
     type: 'PNG · 1080×1080',
     href: '/resources/assets/social-square.png',
+    preview: '/resources/assets/social-square.png',
+    kind: 'image',
     icon: ImageIcon,
   },
   {
     label: 'Social media story',
     type: 'PNG · 1080×1920',
     href: '/resources/assets/social-story.png',
+    preview: '/resources/assets/social-story.png',
+    kind: 'image',
     icon: ImageIcon,
   },
   {
     label: 'Poster — A4',
     type: 'PDF · A4',
     href: '/resources/assets/poster-a4.pdf',
+    preview: '/resources/assets/poster-a4.pdf',
+    kind: 'pdf',
     icon: FileImage,
   },
   {
     label: 'Poster — A3',
     type: 'PDF · A3',
     href: '/resources/assets/poster-a3.pdf',
+    preview: '/resources/assets/poster-a3.pdf',
+    kind: 'pdf',
     icon: FileImage,
   },
 ];
