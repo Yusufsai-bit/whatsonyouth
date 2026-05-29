@@ -115,14 +115,14 @@ export default function ResourcesPage() {
                 <p className="font-body text-xs uppercase tracking-[0.1em] text-brand-violet font-medium mb-3">{p.audience}</p>
                 <h3 className="font-heading font-bold text-xl text-brand-dark mb-3">{p.title}</h3>
                 <p className="font-body text-sm text-neutral-600 leading-relaxed flex-1">{p.body}</p>
-                <a
-                  href={p.href}
-                  download
+                <button
+                  type="button"
+                  onClick={() => forceDownload(p.href)}
                   className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors w-fit"
                 >
                   <Download className="w-4 h-4" />
                   {p.cta}
-                </a>
+                </button>
               </div>
             ))}
           </div>
