@@ -125,36 +125,26 @@ export default function ResourcesPage() {
                 >
                   {/* Preview */}
                   <a
-                    href={a.preview}
+                    href={a.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block bg-neutral-100 aspect-[4/3] relative overflow-hidden"
+                    className={`block ${a.bg} aspect-[4/3] relative overflow-hidden`}
                   >
-                    {a.kind === 'image' ? (
-                      <img
-                        src={a.preview}
-                        alt={`${a.label} preview`}
-                        loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover"
-                        onError={(e) => {
-                          const img = e.currentTarget;
-                          img.style.display = 'none';
-                          img.parentElement?.classList.add('preview-fallback');
-                        }}
-                      />
-                    ) : (
-                      <object
-                        data={`${a.preview}#toolbar=0&navpanes=0&view=FitH`}
-                        type="application/pdf"
-                        className="absolute inset-0 w-full h-full pointer-events-none"
-                        aria-label={`${a.label} preview`}
-                      >
-                        <div className="absolute inset-0 flex items-center justify-center text-brand-violet">
-                          <Icon className="w-10 h-10" />
-                        </div>
-                      </object>
-                    )}
-                    <div className="absolute inset-0 hidden items-center justify-center text-brand-violet [.preview-fallback_&]:flex">
+                    <img
+                      src={a.preview}
+                      alt={`${a.label} preview`}
+                      loading="lazy"
+                      className={`absolute inset-0 w-full h-full ${a.fit === 'cover' ? 'object-cover' : 'object-contain p-3'}`}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        img.style.display = 'none';
+                        const fb = img.nextElementSibling as HTMLElement | null;
+                        if (fb) fb.style.display = 'flex';
+                      }}
+                    />
+                    <div
+                      className="absolute inset-0 hidden items-center justify-center text-brand-violet"
+                    >
                       <Icon className="w-10 h-10" />
                     </div>
                   </a>
