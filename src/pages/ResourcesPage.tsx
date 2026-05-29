@@ -87,8 +87,8 @@ export default function ResourcesPage() {
       <SEO
         title="Resources — Stakeholder Packs & Assets | What's On Youth"
         description="Download stakeholder packs for young people and organisations, plus social media tiles and posters to help share What's On Youth across Victoria."
-        ogUrl="https://whatsonyouth.org.au/resources"
-        canonical="https://whatsonyouth.org.au/resources"
+        ogUrl="https://www.whatsonyouth.org.au/resources"
+        canonical="https://www.whatsonyouth.org.au/resources"
       />
       <Navbar />
 
