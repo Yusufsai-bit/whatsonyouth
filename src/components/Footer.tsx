@@ -24,6 +24,7 @@ const platformLinks = [
   { label: 'Log in', href: '/login' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Resources', href: '/resources' },
   { label: 'Privacy policy', href: '/privacy' },
   { label: 'Instagram ↗', href: 'https://instagram.com/whatsonyouth', external: true },
 ];

@@ -43,6 +43,7 @@ const AdminReports = lazy(() => import('./pages/admin/AdminReports'));
 const RegionalPage = lazy(() => import('./pages/RegionalPage'));
 const SeoLandingPage = lazy(() => import('./pages/SeoLandingPage'));
 const OrgProfilePage = lazy(() => import('./pages/OrgProfilePage'));
+const ResourcesPage = lazy(() => import('./pages/ResourcesPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -123,6 +124,7 @@ const App = () => (
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/search" element={<SearchPage />} />
+            <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/saved" element={<SavedListingsPage />} />
             <Route path="/admin" element={<AdminGuard><AdminDashboard /></AdminGuard>} />
             <Route path="/admin/listings" element={<AdminGuard><AdminListings /></AdminGuard>} />

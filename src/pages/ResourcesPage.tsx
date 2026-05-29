@@ -1,0 +1,136 @@
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import { Download, FileText, Image as ImageIcon, FileImage } from 'lucide-react';
+
+const packs = [
+  {
+    audience: 'For young people',
+    title: 'Stakeholder Pack — Young People',
+    body: 'Everything you need to share What\'s On Youth with your friends, classmates, and networks. Includes an overview, key links, and how to get the most out of the platform.',
+    href: '/resources/stakeholder-pack-young-people.pdf',
+    cta: 'Download pack (PDF)',
+  },
+  {
+    audience: 'For orgs, councils, schools & community groups',
+    title: 'Stakeholder Pack — Organisations',
+    body: 'A guide for councils, schools, youth services and community organisations. Includes how to list opportunities, partnership info, and ways to promote youth engagement in your region.',
+    href: '/resources/stakeholder-pack-organisations.pdf',
+    cta: 'Download pack (PDF)',
+  },
+];
+
+const assets = [
+  {
+    label: 'Social media tile (square)',
+    type: 'PNG · 1080×1080',
+    href: '/resources/assets/social-square.png',
+    icon: ImageIcon,
+  },
+  {
+    label: 'Social media story',
+    type: 'PNG · 1080×1920',
+    href: '/resources/assets/social-story.png',
+    icon: ImageIcon,
+  },
+  {
+    label: 'Poster — A4',
+    type: 'PDF · A4',
+    href: '/resources/assets/poster-a4.pdf',
+    icon: FileImage,
+  },
+  {
+    label: 'Poster — A3',
+    type: 'PDF · A3',
+    href: '/resources/assets/poster-a3.pdf',
+    icon: FileImage,
+  },
+];
+
+export default function ResourcesPage() {
+  return (
+    <>
+      <SEO
+        title="Resources — Stakeholder Packs & Assets | What's On Youth"
+        description="Download stakeholder packs for young people and organisations, plus social media tiles and posters to help share What's On Youth across Victoria."
+        ogUrl="https://whatsonyouth.org.au/resources"
+        canonical="https://whatsonyouth.org.au/resources"
+      />
+      <Navbar />
+
+      {/* Hero */}
+      <section className="bg-brand-dark px-6 py-12 md:px-16 md:py-20">
+        <div className="max-w-5xl mx-auto">
+          <p className="font-body text-sm uppercase tracking-[0.12em] text-brand-coral mb-3">Resources</p>
+          <h1 className="font-heading font-bold text-4xl md:text-5xl text-white leading-tight">
+            Help us reach more young Victorians.
+          </h1>
+          <p className="font-body text-base md:text-lg text-brand-footer-text mt-4 max-w-2xl">
+            Stakeholder packs and ready-to-use assets for sharing What's On Youth with your community.
+          </p>
+        </div>
+      </section>
+
+      {/* Stakeholder packs */}
+      <section className="bg-white px-6 py-12 md:px-16 md:py-16">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-heading font-bold text-2xl md:text-3xl text-brand-dark mb-8">Stakeholder packs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {packs.map((p) => (
+              <div key={p.title} className="border border-neutral-200 rounded-2xl p-6 md:p-8 flex flex-col hover:border-brand-violet hover:shadow-lg transition-all">
+                <p className="font-body text-xs uppercase tracking-[0.1em] text-brand-violet font-medium mb-3">{p.audience}</p>
+                <h3 className="font-heading font-bold text-xl text-brand-dark mb-3">{p.title}</h3>
+                <p className="font-body text-sm text-neutral-600 leading-relaxed flex-1">{p.body}</p>
+                <a
+                  href={p.href}
+                  download
+                  className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  {p.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Assets */}
+      <section className="bg-neutral-50 px-6 py-12 md:px-16 md:py-16">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-heading font-bold text-2xl md:text-3xl text-brand-dark mb-2">Assets</h2>
+          <p className="font-body text-sm text-neutral-600 mb-8">Social media images and posters you can print or share.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {assets.map((a) => {
+              const Icon = a.icon;
+              return (
+                <a
+                  key={a.label}
+                  href={a.href}
+                  download
+                  className="bg-white border border-neutral-200 rounded-xl p-5 flex flex-col gap-3 hover:border-brand-violet hover:shadow-md transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-brand-violet/10 flex items-center justify-center text-brand-violet">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
+                    <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
+                  </div>
+                  <span className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto group-hover:gap-2 transition-all">
+                    <Download className="w-3.5 h-3.5" /> Download
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          <p className="font-body text-xs text-neutral-500 mt-8">
+            Need something else? <a href="/contact" className="text-brand-violet underline">Get in touch</a> and we'll send it over.
+          </p>
+        </div>
+      </section>
+
+      <Footer />
+    </>
+  );
+}

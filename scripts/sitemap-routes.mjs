@@ -51,6 +51,7 @@ export const STATIC_ROUTES = [
   { route: '/about', file: 'pages/AboutPage.tsx', shouldIndex: true, changefreq: 'monthly', priority: 0.6 },
   { route: '/contact', file: 'pages/ContactPage.tsx', shouldIndex: true, changefreq: 'monthly', priority: 0.5 },
   { route: '/privacy', file: 'pages/PrivacyPage.tsx', shouldIndex: true, changefreq: 'yearly', priority: 0.3 },
+  { route: '/resources', file: 'pages/ResourcesPage.tsx', shouldIndex: true, changefreq: 'monthly', priority: 0.5 },
 
   // Private routes — must be noindex, EXCLUDED from sitemap
   { route: '/submit', file: 'pages/SubmitPage.tsx', shouldIndex: false },
