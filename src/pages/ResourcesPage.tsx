@@ -3,6 +3,25 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Download, FileImage, Image as ImageIcon } from 'lucide-react';
 
+async function forceDownload(url: string, filename?: string) {
+  try {
+    const res = await fetch(url, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename || url.split('/').pop() || 'download';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+  } catch {
+    // Fallback: open in new tab
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
 const packs = [
   {
     audience: 'For orgs, councils, schools & community groups',
@@ -96,14 +115,14 @@ export default function ResourcesPage() {
                 <p className="font-body text-xs uppercase tracking-[0.1em] text-brand-violet font-medium mb-3">{p.audience}</p>
                 <h3 className="font-heading font-bold text-xl text-brand-dark mb-3">{p.title}</h3>
                 <p className="font-body text-sm text-neutral-600 leading-relaxed flex-1">{p.body}</p>
-                <a
-                  href={p.href}
-                  download
+                <button
+                  type="button"
+                  onClick={() => forceDownload(p.href)}
                   className="mt-6 inline-flex items-center justify-center gap-2 bg-brand-violet text-white font-body font-medium text-sm px-5 py-3 rounded-full hover:bg-brand-violet/90 transition-colors w-fit"
                 >
                   <Download className="w-4 h-4" />
                   {p.cta}
-                </a>
+                </button>
               </div>
             ))}
           </div>
@@ -155,13 +174,13 @@ export default function ResourcesPage() {
                       <p className="font-body font-medium text-sm text-brand-dark">{a.label}</p>
                       <p className="font-body text-xs text-neutral-500 mt-0.5">{a.type}</p>
                     </div>
-                    <a
-                      href={a.href}
-                      download
-                      className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto hover:gap-2 transition-all"
+                    <button
+                      type="button"
+                      onClick={() => forceDownload(a.href)}
+                      className="font-body text-xs text-brand-violet inline-flex items-center gap-1 mt-auto hover:gap-2 transition-all bg-transparent border-0 p-0 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" /> Download
-                    </a>
+                    </button>
                   </div>
                 </div>
               );
